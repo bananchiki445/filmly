@@ -1,0 +1,194 @@
+/* ============ FILMLY — тёмная палитра: чёрно-коричневый + винно-красный ============ */
+:root {
+    --bg: #0e0907;
+    --bg-2: #150d0b;
+    --panel: #1a100d;
+    --panel-2: #21140f;
+    --line: #2e1d17;
+    --line-2: #43291f;
+    --text: #e4d5c3;
+    --muted: #84705f;
+    --accent: #8a1c1c;
+    --accent-2: #b03030;
+    --accent-dark: #5a1010;
+    --gold: #c9a45c;
+    --ok: #6f9a6a;
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+    background: radial-gradient(ellipse at top, #1b0f0b 0%, var(--bg) 60%) fixed;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+a { color: var(--accent-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topline { height: 4px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .7; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.main { padding-top: 28px; padding-bottom: 60px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+
+/* ---------- Шапка ---------- */
+.site-header { border-bottom: 1px solid var(--line); background: rgba(14, 9, 7, .7); }
+.header-row { display: flex; align-items: center; gap: 28px; height: 64px; }
+.logo { font-family: var(--serif); font-size: 28px; letter-spacing: 6px; color: var(--text); font-weight: 600; }
+.logo:hover { text-decoration: none; color: #fff; }
+.nav { display: flex; gap: 6px; flex: 1; }
+.nav a { color: var(--muted); padding: 6px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 1px solid transparent; }
+.nav a:hover { color: var(--text); text-decoration: none; }
+.nav a.active { color: var(--text); border-bottom-color: var(--accent); }
+.user-box { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); }
+.user-box b { color: var(--text); font-weight: 500; }
+
+/* ---------- Заголовки ---------- */
+.page-title { font-family: var(--serif); font-weight: 600; font-size: 34px; letter-spacing: 2px; margin: 0 0 22px; color: var(--text); }
+
+/* ---------- Кнопки ---------- */
+.btn {
+    display: inline-block; cursor: pointer; border: 1px solid var(--line-2);
+    background: var(--panel-2); color: var(--text); padding: 10px 20px;
+    font: 500 11px var(--sans); text-transform: uppercase; letter-spacing: 1.6px;
+    transition: all .15s ease; text-align: center;
+}
+.btn:hover { text-decoration: none; border-color: var(--accent-2); color: #fff; }
+.btn-primary { background: linear-gradient(180deg, #7a1919, var(--accent-dark)); border-color: var(--accent); color: #f3e3d3; }
+.btn-primary:hover { background: linear-gradient(180deg, #9a2222, #6c1313); }
+.btn-ghost { background: transparent; }
+.btn-sm { padding: 6px 12px; font-size: 10px; }
+.btn-block { display: block; width: 100%; }
+.btn-row { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+
+.icon-btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+    background: transparent; border: 0; color: var(--muted); font-size: 15px; cursor: pointer; padding: 0;
+}
+.icon-btn:hover { color: var(--text); text-decoration: none; }
+.icon-btn.danger:hover { color: var(--accent-2); }
+.icon-btn.fav { font-size: 17px; }
+.icon-btn.fav.is-fav { color: var(--accent-2); }
+.icon-btn.fav:hover { color: var(--accent-2); }
+
+/* ---------- Поля форм ---------- */
+.field { margin-bottom: 16px; }
+.field label, .field > label, label.lbl {
+    display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 1.6px; color: var(--muted); margin-bottom: 6px;
+}
+input[type=text], input[type=email], input[type=password], select {
+    width: 100%; padding: 10px 12px; background: var(--bg-2); border: 1px solid var(--line);
+    color: var(--text); font: 13px var(--sans); outline: none; border-radius: 0;
+}
+input::placeholder { color: #5a4a3f; }
+input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(138, 28, 28, .35); }
+select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 30px; }
+select option { background: var(--panel); color: var(--text); }
+
+/* ---------- Уведомления ---------- */
+.alert { padding: 10px 14px; margin-bottom: 14px; border: 1px solid var(--line-2); font-size: 13px; }
+.alert-error { border-color: var(--accent); background: rgba(138, 28, 28, .15); color: #e8b8b0; }
+.alert-success { border-color: #3d5a3a; background: rgba(111, 154, 106, .1); color: #bcd7b8; }
+
+/* ---------- Страницы входа ---------- */
+.auth-page .main { display: flex; justify-content: center; flex-wrap: wrap; align-content: center; min-height: 80vh; }
+.auth-page .main > .alert { width: 100%; max-width: 360px; }
+.auth-card {
+    width: 100%; max-width: 360px; padding: 32px 28px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+}
+.auth-logo { font-family: var(--serif); font-size: 32px; letter-spacing: 7px; text-align: center; color: var(--text); font-weight: 600; }
+.auth-sub { text-align: center; font-size: 10px; text-transform: uppercase; letter-spacing: 3px; color: var(--muted); margin: 4px 0 26px; }
+.auth-alt { text-align: center; font-size: 12px; color: var(--muted); margin: 18px 0 0; }
+.confirm-title { font-family: var(--serif); font-size: 22px; text-align: center; margin: 0 0 4px; }
+.auth-card .btn-row { justify-content: center; }
+
+/* ---------- Статистика ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.stat { display: block; text-align: center; padding: 16px 10px; background: var(--panel); border: 1px solid var(--line); color: var(--text); }
+.stat:hover { text-decoration: none; border-color: var(--line-2); }
+.stat-num { display: block; font-family: var(--serif); font-size: 34px; line-height: 1; }
+.stat-label { display: block; margin-top: 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 1.8px; color: var(--muted); }
+
+/* ---------- Фильтры ---------- */
+.filters { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.filters .field { margin-bottom: 0; min-width: 150px; }
+.filters .field.grow { flex: 1; min-width: 200px; }
+.filters .btn { height: 38px; padding-top: 0; padding-bottom: 0; line-height: 36px; }
+
+/* ---------- Список фильмов ---------- */
+.movie-list { margin-top: 12px; }
+.movie {
+    display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-bottom: 8px;
+    background: var(--panel); border: 1px solid var(--line); transition: border-color .15s;
+}
+.movie:hover { border-color: var(--line-2); }
+.fav-form { margin: 0; }
+.movie-main { flex: 1; min-width: 0; }
+.movie-title { font-family: var(--serif); font-size: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.movie-meta { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.tag { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; padding: 1px 8px; background: var(--panel-2); border: 1px solid var(--line-2); color: var(--muted); }
+.date { font-size: 11px; color: var(--muted); }
+
+.badge { font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; padding: 4px 10px; border: 1px solid var(--line-2); white-space: nowrap; }
+.badge-want { color: #c8b5a0; background: rgba(200, 181, 160, .07); }
+.badge-watching { color: #e0a070; border-color: #7a4a22; background: rgba(224, 160, 112, .08); }
+.badge-watched { color: #b3cfae; border-color: #3d5a3a; background: rgba(111, 154, 106, .1); }
+
+.movie-rating { width: 96px; text-align: right; }
+.stars { letter-spacing: 2px; font-size: 14px; }
+.stars .on { color: var(--gold); }
+.stars .off { color: #3a2a22; }
+.stars-empty { color: var(--muted); }
+.movie-actions { display: flex; gap: 2px; }
+.empty { padding: 40px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--line-2); }
+
+/* ---------- Форма фильма ---------- */
+.form-card { max-width: 620px; margin: 0 auto; padding: 30px 32px 34px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); }
+.form-card .page-title { text-align: center; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.status-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.status-opt { cursor: pointer; margin: 0 !important; }
+.status-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.status-opt span {
+    display: inline-block; padding: 9px 16px; background: var(--bg-2); border: 1px solid var(--line);
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted);
+}
+.status-opt:hover span { border-color: var(--line-2); color: var(--text); }
+.status-opt input:checked + span { border-color: var(--accent); background: rgba(138, 28, 28, .22); color: #f3e3d3; }
+
+.stars-input { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+.stars-input input { position: absolute; opacity: 0; pointer-events: none; }
+.stars-input label { font-size: 30px; line-height: 1; color: #3a2a22; cursor: pointer; margin: 0 !important; letter-spacing: 0 !important; text-transform: none !important; display: inline-block; transition: color .1s; }
+.stars-input input:checked ~ label,
+.stars-input label:hover,
+.stars-input label:hover ~ label { color: var(--gold); }
+.stars-input.disabled { opacity: .35; pointer-events: none; }
+.hint { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.link-btn { background: none; border: 0; padding: 0; margin-left: 4px; color: var(--accent-2); cursor: pointer; font: 12px var(--sans); text-decoration: underline; }
+
+.check { display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text); font-size: 13px; margin-top: 4px; }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 760px) {
+    .header-row { flex-wrap: wrap; height: auto; padding: 12px 20px; gap: 10px; }
+    .nav { order: 3; width: 100%; flex: none; }
+    .user-box .welcome { display: none; }
+    .stats { grid-template-columns: 1fr; }
+    .movie { flex-wrap: wrap; }
+    .movie-main { flex-basis: 60%; }
+    .movie-rating { width: auto; text-align: left; }
+    .row-2 { grid-template-columns: 1fr; }
+    .form-card { padding: 22px 18px; }
+}
